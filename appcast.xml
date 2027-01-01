@@ -3,30 +3,50 @@
     <channel>
         <title>Pits</title>
         <item>
-            <title>0.5.4</title>
-            <pubDate>Mon, 12 Oct 2026 12:00:00 +0000</pubDate>
-            <sparkle:version>26</sparkle:version>
-            <sparkle:shortVersionString>0.5.4</sparkle:shortVersionString>
+            <title>0.5.5</title>
+            <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+            <sparkle:version>27</sparkle:version>
+            <sparkle:shortVersionString>0.5.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p>Two toolbar refinements for macOS 27 and sharper quit
-diagnostics.</p>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Pits stays responsive on very large histories, and new Claude models
+are priced again.</p>
 <ul>
-<li><strong>The month selector breathes.</strong> On macOS 27 the month
-label sat tight against the edge of its toolbar bubble. It now has the
-same inset and weight as Apple’s own toolbar menus (Pages’ Zoom menu was
-the reference), and drops down with a single chevron like they do.</li>
-<li><strong>No more “Pits quit unexpectedly” pop-up.</strong> It guessed
-at a cause it couldn’t know, and it could appear when nothing had gone
-wrong. Pits still notes an unclean exit in the system log; it just
-doesn’t interrupt you about it.</li>
-<li><strong>Quit logging names the caller.</strong> When something other
-than you asks Pits to quit, the log now records which part of the system
-did the asking. This is aimed at the “Pits vanished after waking the
-Mac” problem, which was seen again on October 12 one second after a
-lid-open wake reshuffled the displays.</li>
+<li><strong>No more beach ball.</strong> With months of heavy Claude
+Code use on disk, Pits could lock up for seconds every time a
+conversation wrote to its log, which during active work meant it never
+recovered. It now updates only the conversation that changed and does
+its reading in the background. On a 7.7 GB history (157,000 turns), an
+update that froze the window for 3.6 seconds now takes about a twentieth
+of a second, even in the largest conversation.</li>
+<li><strong>New models show their real cost.</strong> Opus 5.5 and 5.6,
+Fable 5.1 and 5.2, Sonnet 5.5 and 5.6, and Haiku 5.5 were counted as $0.
+Pits looks prices up from the LiteLLM feed, but that file had outgrown a
+size limit in Pits, so every download was thrown away. Past days and
+months correct themselves, so expect totals to go up. Sonnet 5 is also
+back at $2/$10; Pits had been charging $3/$15 for it since September.
+Haiku 5.5’s higher rate for prompts over 100,000 tokens is
+included.</li>
+<li><strong>Prices refresh while Pits is open.</strong> It used to check
+for new prices only at launch. It now checks daily, so a new model gets
+its price without a relaunch or an app update.</li>
+<li><strong>Long conversations are counted in full.</strong> Transcripts
+larger than 16 MB were read one piece at a time and could sit partly
+unread, leaving their cost too low.</li>
+<li><strong>Conversations go by their real names.</strong> Scheduled
+tasks, renamed conversations, and ones started by another conversation
+now show the name you see in Claude, instead of raw text like
+“<system-reminder>…”.</li>
+<li><strong>“N turns” counts only what you typed.</strong> Scheduled
+runs and messages the app sends on its own no longer count. A row that
+cost money without a message from you says “no messages” rather than “0
+turns”.</li>
+<li><strong>One-time catch-up.</strong> The first launch after updating
+re-reads this month’s history in the background so all of this applies
+to it. That took about a minute on the 7.7 GB history.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/joelisfar/pits-releases/releases/download/v0.5.4/Pits-0.5.4.dmg" length="11562973" type="application/octet-stream" sparkle:edSignature="JOPfnQfXfeVKSxdBx8t/flBLoOKeq5xM0bAY4xPNeOs2tNx3iyxTLRqrIVKuTX39XHgkCA5UeGVve4dbNpFwAg=="/>
+            <enclosure url="https://github.com/joelisfar/pits-releases/releases/download/v0.5.5/Pits-0.5.5.dmg" length="11010133" type="application/octet-stream" sparkle:edSignature="Z/WHYEMq3oWFh1AUNf7/h+gnTga8A8Rga9J0GUoxueFv8cMhQv9UaN9XiBhAMJ/DckSDpDdDdU+x0twibcI9Ag=="/>
         </item>
     </channel>
 </rss>
